@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Wheel</title>
+    <style>
+        body { background: #05070a; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .wheel { width: 200px; height: 200px; border: 5px solid #58a6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 0 30px #58a6ff; transition: transform 3s cubic-bezier(0.25, 1, 0.5, 1); }
+        .btn { margin-top: 30px; padding: 12px 30px; background: #238636; border: none; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="wheel" id="wheel">🎰</div>
+<button class="btn" onclick="spinWheel()">AYLANTIRISH</button>
+<script>
+    let currentRotation = 0;
+    function spinWheel() {
+        const extraDegrees = Math.floor(Math.random() * 360) + 1440; // Kamida 4 marta to'liq aylanadi
+        currentRotation += extraDegrees;
+        document.getElementById('wheel').style.transform = `rotate(${currentRotation}deg)`;
+    }
+</script>
+</body>
+</html>
